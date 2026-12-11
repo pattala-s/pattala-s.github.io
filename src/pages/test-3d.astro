@@ -1,0 +1,95 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import TestScene from "../three/TestScene";
+---
+
+<Layout title="3D Rendering Lab | Srinidhi Pattala">
+
+  <main class="test-page">
+
+    <a href="/" class="back-link">
+      ← Back to homepage
+    </a>
+
+    <header>
+      <p class="label">
+        ENGINEERING LAB / WEBGL TEST
+      </p>
+
+      <h1>3D Rendering Engine.</h1>
+
+      <p class="description">
+        Testing our interactive graphics pipeline
+        using Three.js and React Three Fiber.
+      </p>
+    </header>
+
+    <div class="scene-container">
+      <TestScene client:only="react" />
+    </div>
+
+    <div class="controls">
+      <span>DRAG — Rotate camera</span>
+      <span>SCROLL — Zoom</span>
+      <span>LIVE — Object animation</span>
+    </div>
+
+  </main>
+
+</Layout>
+
+<style>
+  .test-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .back-link {
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  header {
+    margin: 40px 0 25px;
+  }
+
+  .label {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  h1 {
+    margin: 15px 0;
+    font-size: clamp(36px, 6vw, 75px);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: var(--color-white);
+  }
+
+  .description {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  .scene-container {
+    overflow: hidden;
+    border: 1px solid rgba(122, 162, 247, 0.2);
+    border-radius: 20px;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-text-muted);
+  }
+</style>
