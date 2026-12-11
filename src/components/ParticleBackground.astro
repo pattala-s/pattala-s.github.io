@@ -1,0 +1,326 @@
+
+<canvas
+  class="particle-background"
+  data-particle-background
+  aria-hidden="true"
+></canvas>
+
+<style>
+  .particle-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.65;
+
+    mask-image: radial-gradient(
+      ellipse at center,
+      black 25%,
+      transparent 100%
+    );
+  }
+</style>
+
+<script>
+  interface Particle {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    radius: number;
+  }
+
+  function initializeParticles(
+    canvas: HTMLCanvasElement
+  ) {
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    const context = ctx;
+
+    const parent = canvas.parentElement;
+
+    if (!parent) return;
+
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let width = 0;
+    let height = 0;
+    let particles: Particle[] = [];
+
+    let animationFrame = 0;
+    let lastTime = 0;
+    let inView = true;
+
+    const pointer = {
+      x: -1000,
+      y: -1000,
+      active: false,
+    };
+
+    const CONNECTION_DISTANCE = 115;
+    const POINTER_DISTANCE = 150;
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+
+      width = rect.width;
+      height = rect.height;
+
+      const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        1.5
+      );
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+
+      context.setTransform(
+        dpr, 0, 0, dpr, 0, 0
+      );
+
+      const count = Math.min(
+        100,
+        Math.max(
+          20,
+          Math.floor((width * height) / 15000)
+        )
+      );
+
+      particles = Array.from(
+        { length: count },
+        () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 20,
+          vy: (Math.random() - 0.5) * 20,
+          radius: 0.7 + Math.random() * 1.2,
+        })
+      );
+
+      render(0);
+    }
+
+    function drawLine(
+      x1: number,
+      y1: number,
+      x2: number,
+      y2: number,
+      color: string
+    ) {
+      context.beginPath();
+      context.moveTo(x1, y1);
+      context.lineTo(x2, y2);
+      context.strokeStyle = color;
+      context.lineWidth = 0.7;
+      context.stroke();
+    }
+
+    function render(delta: number) {
+      context.clearRect(
+        0, 0, width, height
+      );
+
+      for (
+        let i = 0;
+        i < particles.length;
+        i++
+      ) {
+        const particle = particles[i];
+
+        particle.x += particle.vx * delta;
+        particle.y += particle.vy * delta;
+
+        // Wrap particles around the screen.
+        if (particle.x < 0)
+          particle.x = width;
+
+        if (particle.x > width)
+          particle.x = 0;
+
+        if (particle.y < 0)
+          particle.y = height;
+
+        if (particle.y > height)
+          particle.y = 0;
+
+        // Render each particle.
+        context.beginPath();
+
+        context.arc(
+          particle.x,
+          particle.y,
+          particle.radius,
+          0,
+          Math.PI * 2
+        );
+
+        context.fillStyle =
+          i % 3 === 0
+            ? "#bb9af7"
+            : "#7dcfff";
+
+        context.fill();
+
+        // Connect nearby particles.
+        for (
+          let j = i + 1;
+          j < particles.length;
+          j++
+        ) {
+          const other = particles[j];
+
+          const distance = Math.hypot(
+            particle.x - other.x,
+            particle.y - other.y
+          );
+
+          if (
+            distance < CONNECTION_DISTANCE
+          ) {
+            const opacity =
+              0.3 *
+              (1 -
+                distance /
+                  CONNECTION_DISTANCE);
+
+            drawLine(
+              particle.x,
+              particle.y,
+              other.x,
+              other.y,
+              `rgba(122,162,247,${opacity})`
+            );
+          }
+        }
+
+        // Connect particles to the cursor.
+        if (pointer.active) {
+          const distance = Math.hypot(
+            particle.x - pointer.x,
+            particle.y - pointer.y
+          );
+
+          if (distance < POINTER_DISTANCE) {
+            const opacity =
+              0.65 *
+              (1 -
+                distance / POINTER_DISTANCE);
+
+            drawLine(
+              particle.x,
+              particle.y,
+              pointer.x,
+              pointer.y,
+              `rgba(187,154,247,${opacity})`
+            );
+          }
+        }
+      }
+    }
+
+    function animate(time: number) {
+      const delta = lastTime
+        ? Math.min(
+            (time - lastTime) / 1000,
+            0.05
+          )
+        : 0;
+
+      lastTime = time;
+
+      render(delta);
+
+      animationFrame =
+        requestAnimationFrame(animate);
+    }
+
+    function stop() {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      lastTime = 0;
+    }
+
+    function start() {
+      stop();
+
+      if (
+        !motionPreference.matches &&
+        !document.hidden &&
+        inView
+      ) {
+        animationFrame =
+          requestAnimationFrame(animate);
+      } else {
+        pointer.active = false;
+        render(0);
+      }
+    }
+
+    parent.addEventListener(
+      "pointermove",
+      (event) => {
+        if (motionPreference.matches) return;
+
+        const rect =
+          canvas.getBoundingClientRect();
+
+        pointer.x =
+          event.clientX - rect.left;
+
+        pointer.y =
+          event.clientY - rect.top;
+
+        pointer.active = true;
+      }
+    );
+
+    parent.addEventListener(
+      "pointerleave",
+      () => {
+        pointer.active = false;
+      }
+    );
+
+    const resizeObserver =
+      new ResizeObserver(resize);
+
+    resizeObserver.observe(canvas);
+
+    const visibilityObserver =
+      new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          start();
+        }
+      );
+
+    visibilityObserver.observe(canvas);
+
+    document.addEventListener(
+      "visibilitychange",
+      start
+    );
+
+    motionPreference.addEventListener(
+      "change",
+      start
+    );
+
+    resize();
+    start();
+  }
+
+  document
+    .querySelectorAll<HTMLCanvasElement>(
+      "[data-particle-background]"
+    )
+    .forEach(initializeParticles);
+</script>

@@ -4,15 +4,18 @@
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
 import RoboticsShowcase from "../three/RoboticsShowcase";
+import ParticleBackground from "./ParticleBackground.astro";
 ---
 
 <section id="home" class="hero">
 
-
-  <!-- Background layers -->
   <div class="background-grid"></div>
   <div class="ambient-glow glow-blue"></div>
   <div class="ambient-glow glow-purple"></div>
+
+  <ParticleBackground />
+
+  <div class="cursor-glow" aria-hidden="true"></div>
 
   <div class="hero-container">
 
@@ -93,10 +96,14 @@ import RoboticsShowcase from "../three/RoboticsShowcase";
     <!-- Interactive robot -->
     <div class="hero-visual">
 
-      <div class="visual-header">
-        <span>FIG. 01 - ROBOTICS</span>
-        <span>3D TECHNOLOGY SHOWCASE</span>
-      </div>
+      <div class="visual-footer">
+        <div class="tracking-status">
+         <span class="status-dot"></span>
+                 INTERACTIVE 3D SHOWCASE
+    </div>
+
+  <span>WEBGL / THREE.JS</span>
+        </div>
 
       <div class="robot-canvas">
         <RoboticsShowcase client:only="react" />
@@ -231,7 +238,7 @@ import RoboticsShowcase from "../three/RoboticsShowcase";
 
   .hero-content {
     min-width: 0;
-    animation: content-enter 1s ease-out both;
+    
   }
 
   .system-status {
@@ -404,7 +411,7 @@ import RoboticsShowcase from "../three/RoboticsShowcase";
       transparent 75%
     );
 
-    animation: visual-enter 1.2s ease-out both;
+    
   }
 
   .visual-header,
@@ -644,4 +651,71 @@ import RoboticsShowcase from "../three/RoboticsShowcase";
       animation: none;
     }
   }
+
+  .cursor-glow {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    350px circle at
+      var(--cursor-x, 50%)
+      var(--cursor-y, 50%),
+    rgba(122, 162, 247, 0.09),
+    rgba(187, 154, 247, 0.035) 50%,
+    transparent 100%
+  );
+
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hero:hover .cursor-glow {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-glow {
+    display: none;
+  }
+}
 </style>
+
+<script>
+  import {
+    initializeHeroAnimations
+  } from "../animations/heroAnimations";
+
+  initializeHeroAnimations();
+
+  const hero =
+    document.querySelector<HTMLElement>("#home");
+
+  if (hero) {
+    hero.addEventListener(
+      "pointermove",
+      (event) => {
+        const rect =
+          hero.getBoundingClientRect();
+
+        hero.style.setProperty(
+          "--cursor-x",
+          `${event.clientX - rect.left}px`
+        );
+
+        hero.style.setProperty(
+          "--cursor-y",
+          `${event.clientY - rect.top}px`
+        );
+      }
+    );
+  }
+</script>
