@@ -1,0 +1,1280 @@
+
+---
+import { experience } from "../data/experience";
+
+const categories = [
+  "All",
+  ...new Set(experience.map((job) => job.category)),
+];
+
+const categoryColors: Record<string, string> = {
+  Industry: "#7aa2f7",
+  Research: "#bb9af7",
+  Teaching: "#9ece6a",
+  "Software Engineering": "#e0af68",
+};
+
+const companyLogos: Record<string, string> = {
+  "google-deepmind": "deepmind.png",
+  "experiential-robotics": "ier.png",
+  "graco": "graco.png",
+  "northeastern-teaching": "northeastern.png",
+  "silicon-synapse": "silicon-synapse.png",
+  "accenture-ford": "accenture.png",
+  "experis": "experis.png",
+};
+---
+
+<section id="experience" class="experience-section">
+
+  <div class="section-container">
+
+    <!-- Section heading -->
+
+    <div class="section-heading" data-scroll-reveal>
+
+      <div class="section-label">
+        <span class="section-number">02</span>
+        <span class="section-line"></span>
+        PROFESSIONAL EXPERIENCE
+      </div>
+
+      <h2>
+        My Engineering
+        <span class="gradient-text">Journey.</span>
+      </h2>
+
+      <p class="section-subtitle">
+        From software engineering to intelligent robotic systems,
+        exploring the intersection of research, autonomy,
+        perception and real-world engineering.
+      </p>
+
+    </div>
+
+    <!-- Career overview -->
+
+    <div class="career-overview" data-scroll-reveal>
+
+      <div class="overview-item">
+        <strong>4+</strong>
+        <span>Years of Experience</span>
+      </div>
+
+      <div class="overview-item">
+        <strong>{experience.length}</strong>
+        <span>Professional Roles</span>
+      </div>
+
+      <div class="overview-item">
+        <strong>{categories.length - 1}</strong>
+        <span>Experience Categories</span>
+      </div>
+
+    </div>
+
+    <!-- Experience filters -->
+
+    <div class="filter-container" data-scroll-reveal>
+
+      <div class="filter-label">
+        FILTER EXPERIENCE
+      </div>
+
+      <div class="experience-filters">
+
+        {
+          categories.map((category) => (
+            <button
+              type="button"
+              class:list={[
+                "filter-button",
+                { active: category === "All" }
+              ]}
+              data-filter={category}
+              aria-pressed={category === "All" ? "true" : "false"}
+            >
+              {category}
+            </button>
+          ))
+        }
+
+      </div>
+
+      <div class="timeline-toolbar">
+
+        <span
+          id="experience-count"
+          aria-live="polite"
+        >
+          Showing {experience.length} experiences
+        </span>
+
+        <div class="timeline-actions">
+
+          <button
+            type="button"
+            id="expand-experience"
+          >
+            Expand all
+          </button>
+
+          <button
+            type="button"
+            id="collapse-experience"
+          >
+            Collapse all
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Professional timeline -->
+
+    <div class="experience-timeline">
+
+      {
+        experience.map((job, index) => {
+
+          const color =
+            categoryColors[job.category] || "#7dcfff";
+
+          const initials = job.company
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((word) => word.charAt(0))
+            .join("")
+            .toUpperCase();
+
+          const logo = companyLogos[job.id];
+
+          return (
+
+            <article
+              class="timeline-item"
+              data-experience-item
+              data-category={job.category}
+              data-scroll-reveal
+              style={`--experience-color: ${color}`}
+            >
+
+              <!-- Timeline indicator -->
+
+              <div class="timeline-marker">
+                <span></span>
+              </div>
+
+              <!-- Experience card -->
+
+              <details
+                class="experience-card"
+                open={index === 0}
+              >
+
+                <summary class="experience-summary">
+
+                  <div class="card-topline">
+
+                    <span class="experience-category">
+                      {job.category}
+                    </span>
+
+                    <span class="experience-index">
+                      / {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                  </div>
+
+                  <div class="company-header">
+
+                    <div class="company-logo">
+
+                      <span class="logo-fallback">
+                        {initials}
+                      </span>
+
+                      {
+                        logo && (
+                          <img
+                            src={`/images/companies/${logo}`}
+                            alt=""
+                            width="64"
+                            height="64"
+                            loading="lazy"
+                            decoding="async"
+                            data-company-logo
+                            hidden
+                          />
+                        )
+                      }
+
+                    </div>
+
+                    <div class="company-information">
+
+                      <h3>{job.company}</h3>
+
+                      <div class="job-role">
+                        {job.role}
+                      </div>
+
+                    </div>
+
+                    <div
+                      class="expand-icon"
+                      aria-hidden="true"
+                    >
+                      <span></span>
+                      <span></span>
+                    </div>
+
+                  </div>
+
+                  <div class="job-meta">
+
+                    <div class="meta-item">
+
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true"
+                      >
+                        <rect
+                          x="3"
+                          y="5"
+                          width="18"
+                          height="16"
+                          rx="2"
+                        />
+                        <path d="M16 3v4M8 3v4M3 10h18" />
+                      </svg>
+
+                      {job.startDate} — {job.endDate}
+
+                    </div>
+
+                    <div class="meta-item">
+
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true"
+                      >
+                        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+                        <circle cx="12" cy="10" r="2.5" />
+                      </svg>
+
+                      {job.location}
+
+                    </div>
+
+                  </div>
+
+                  <p class="job-summary">
+                    {job.summary}
+                  </p>
+
+                  <div class="preview-technologies">
+
+                    {
+                      job.technologies
+                        .slice(0, 5)
+                        .map((technology) => (
+                          <span class="technology-tag">
+                            {technology}
+                          </span>
+                        ))
+                    }
+
+                    {
+                      job.technologies.length > 5 && (
+                        <span class="more-technologies">
+                          +{job.technologies.length - 5} more
+                        </span>
+                      )
+                    }
+
+                  </div>
+
+                </summary>
+
+                <!-- Expanded experience details -->
+
+                <div class="experience-details">
+
+                  <div class="detail-heading">
+                    KEY CONTRIBUTIONS
+                  </div>
+
+                  <ul class="contribution-list">
+
+                    {
+                      job.highlights.map((highlight) => (
+                        <li>
+                          <span class="contribution-marker">
+                            ↳
+                          </span>
+                          <span>{highlight}</span>
+                        </li>
+                      ))
+                    }
+
+                  </ul>
+
+                  <div class="detail-heading technology-heading">
+                    TECHNOLOGIES & TOOLS
+                  </div>
+
+                  <div class="all-technologies">
+
+                    {
+                      job.technologies.map((technology) => (
+                        <span class="technology-tag">
+                          {technology}
+                        </span>
+                      ))
+                    }
+
+                  </div>
+
+                </div>
+
+              </details>
+
+            </article>
+
+          );
+
+        })
+      }
+
+    </div>
+
+    <!-- Timeline ending -->
+
+    <div class="timeline-ending" data-scroll-reveal>
+
+      <span class="ending-dot"></span>
+
+      <span>
+        THE JOURNEY CONTINUES
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  const section = document.querySelector<HTMLElement>(
+    "#experience"
+  );
+
+  if (section) {
+
+    const filterButtons =
+      section.querySelectorAll<HTMLButtonElement>(
+        "[data-filter]"
+      );
+
+    const timelineItems =
+      section.querySelectorAll<HTMLElement>(
+        "[data-experience-item]"
+      );
+
+    const countElement =
+      section.querySelector<HTMLElement>(
+        "#experience-count"
+      );
+
+    // Filter experiences by category.
+
+    filterButtons.forEach((button) => {
+
+      button.addEventListener("click", () => {
+
+        const selectedCategory = button.dataset.filter;
+
+        filterButtons.forEach((filterButton) => {
+
+          const active = filterButton === button;
+
+          filterButton.classList.toggle(
+            "active",
+            active
+          );
+
+          filterButton.setAttribute(
+            "aria-pressed",
+            String(active)
+          );
+
+        });
+
+        let visibleCount = 0;
+
+        timelineItems.forEach((item) => {
+
+          const visible =
+            selectedCategory === "All" ||
+            item.dataset.category === selectedCategory;
+
+          item.hidden = !visible;
+
+          if (visible) {
+            visibleCount++;
+          }
+
+        });
+
+        if (countElement) {
+          countElement.textContent =
+            `Showing ${visibleCount} ${
+              visibleCount === 1
+                ? "experience"
+                : "experiences"
+            }`;
+        }
+
+        requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+        });
+
+      });
+
+    });
+
+    // Expand all visible experience cards.
+
+    section
+      .querySelector("#expand-experience")
+      ?.addEventListener("click", () => {
+
+        timelineItems.forEach((item) => {
+
+          if (!item.hidden) {
+
+            const card =
+              item.querySelector<HTMLDetailsElement>(
+                "details"
+              );
+
+            if (card) {
+              card.open = true;
+            }
+
+          }
+
+        });
+
+      });
+
+    // Collapse all visible experience cards.
+
+    section
+      .querySelector("#collapse-experience")
+      ?.addEventListener("click", () => {
+
+        timelineItems.forEach((item) => {
+
+          if (!item.hidden) {
+
+            const card =
+              item.querySelector<HTMLDetailsElement>(
+                "details"
+              );
+
+            if (card) {
+              card.open = false;
+            }
+
+          }
+
+        });
+
+      });
+
+    // Update scroll positions when cards expand.
+
+    section
+      .querySelectorAll<HTMLDetailsElement>("details")
+      .forEach((card) => {
+
+        card.addEventListener("toggle", () => {
+          requestAnimationFrame(() => {
+            ScrollTrigger.refresh();
+          });
+        });
+
+      });
+
+    // Display company logos only when available.
+    // Otherwise, retain company initials.
+
+    section
+      .querySelectorAll<HTMLImageElement>(
+        "[data-company-logo]"
+      )
+      .forEach((image) => {
+
+        const showLogo = () => {
+
+          image.hidden = false;
+
+          const fallback =
+            image.parentElement?.querySelector<HTMLElement>(
+              ".logo-fallback"
+            );
+
+          if (fallback) {
+            fallback.hidden = true;
+          }
+
+        };
+
+        image.addEventListener("load", showLogo);
+
+        image.addEventListener("error", () => {
+          image.hidden = true;
+        });
+
+        if (image.complete && image.naturalWidth > 0) {
+          showLogo();
+        }
+
+      });
+
+  }
+</script>
+
+<style>
+
+  .experience-section {
+    position: relative;
+    padding: 110px 6%;
+    overflow: hidden;
+    scroll-margin-top: 100px;
+
+    background:
+      radial-gradient(
+        ellipse at 5% 30%,
+        rgba(122, 162, 247, 0.05),
+        transparent 45%
+      ),
+      radial-gradient(
+        ellipse at 95% 75%,
+        rgba(187, 154, 247, 0.05),
+        transparent 45%
+      );
+  }
+
+  .section-container {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-heading {
+    margin-bottom: 45px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #7dcfff;
+
+    margin-bottom: 20px;
+  }
+
+  .section-number {
+    color: #bb9af7;
+  }
+
+  .section-line {
+    width: 40px;
+    height: 1px;
+    background: #565f89;
+  }
+
+  .section-heading h2 {
+    color: #ffffff;
+    font-size: clamp(36px, 5vw, 65px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      120deg,
+      #7aa2f7,
+      #bb9af7,
+      #7dcfff
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .section-subtitle {
+    max-width: 700px;
+    margin-top: 16px;
+
+    color: #a9b1d6;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  /* Career overview */
+
+  .career-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+
+    margin-bottom: 45px;
+  }
+
+  .overview-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 25px;
+    background: rgba(26, 27, 38, 0.65);
+
+    border: 1px solid rgba(122, 162, 247, 0.15);
+    border-radius: 12px;
+  }
+
+  .overview-item strong {
+    font-family: var(--font-mono);
+    font-size: 32px;
+    color: #7dcfff;
+  }
+
+  .overview-item span {
+    color: #a9b1d6;
+    font-size: 13px;
+  }
+
+  /* Filters */
+
+  .filter-container {
+    margin-bottom: 30px;
+  }
+
+  .filter-label {
+    color: #7dcfff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+  }
+
+  .experience-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .filter-button {
+    padding: 10px 18px;
+
+    border: 1px solid rgba(122, 162, 247, 0.18);
+    border-radius: 7px;
+
+    background: rgba(26, 27, 38, 0.7);
+    color: #a9b1d6;
+
+    font-size: 12px;
+    font-family: var(--font-mono);
+
+    cursor: pointer;
+
+    transition:
+      color 0.25s,
+      background 0.25s,
+      border-color 0.25s;
+  }
+
+  .filter-button:hover,
+  .filter-button.active {
+    color: #7aa2f7;
+    background: rgba(122, 162, 247, 0.12);
+    border-color: #7aa2f7;
+  }
+
+  .timeline-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 25px;
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #a9b1d6;
+  }
+
+  .timeline-actions {
+    display: flex;
+    gap: 18px;
+  }
+
+  .timeline-actions button {
+    color: #bb9af7;
+    cursor: pointer;
+  }
+
+  .timeline-actions button:hover {
+    color: #7dcfff;
+  }
+
+  /* Timeline */
+
+  .experience-timeline {
+    position: relative;
+    padding-left: 35px;
+  }
+
+  .experience-timeline::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 7px;
+    width: 2px;
+
+    background: linear-gradient(
+      to bottom,
+      #7aa2f7,
+      #bb9af7,
+      #7dcfff,
+      #565f89
+    );
+
+    opacity: 0.5;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+  }
+
+  .timeline-item[hidden] {
+    display: none;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    left: -35px;
+    top: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 16px;
+    height: 16px;
+
+    border: 1px solid var(--experience-color);
+    border-radius: 50%;
+
+    background: #0b0d17;
+  }
+
+  .timeline-marker span {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--experience-color);
+
+    box-shadow:
+      0 0 12px var(--experience-color);
+  }
+
+  /* Experience cards */
+
+  .experience-card {
+    position: relative;
+
+    background: rgba(26, 27, 38, 0.75);
+    border: 1px solid rgba(122, 162, 247, 0.15);
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .experience-card:hover,
+  .experience-card[open] {
+    border-color: color-mix(
+      in srgb,
+      var(--experience-color) 65%,
+      transparent
+    );
+
+    box-shadow: 0 8px 35px color-mix(
+      in srgb,
+      var(--experience-color) 7%,
+      transparent
+    );
+  }
+
+  .experience-summary {
+    display: block;
+    padding: 28px;
+
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .experience-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .experience-summary:focus-visible {
+    outline: 2px solid var(--experience-color);
+    outline-offset: -4px;
+  }
+
+  .card-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+  }
+
+  .experience-category {
+    color: var(--experience-color);
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    padding: 6px 10px;
+    border-radius: 5px;
+
+    background: color-mix(
+      in srgb,
+      var(--experience-color) 10%,
+      transparent
+    );
+  }
+
+  .experience-index {
+    color: #565f89;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  /* Company information */
+
+  .company-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .company-logo {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    background: color-mix(
+      in srgb,
+      var(--experience-color) 10%,
+      #1a1b26
+    );
+
+    border: 1px solid color-mix(
+      in srgb,
+      var(--experience-color) 25%,
+      transparent
+    );
+  }
+
+  .logo-fallback {
+    color: var(--experience-color);
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .company-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+    background: #ffffff;
+  }
+
+  .company-logo [hidden] {
+    display: none;
+  }
+
+  .company-information {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .company-information h3 {
+    color: #ffffff;
+    font-size: clamp(19px, 2.5vw, 25px);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .job-role {
+    margin-top: 6px;
+
+    color: var(--experience-color);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  /* Expand and collapse icon */
+
+  .expand-icon {
+    position: relative;
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(122, 162, 247, 0.2);
+  }
+
+  .expand-icon span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 12px;
+    height: 2px;
+
+    background: var(--experience-color);
+
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s;
+  }
+
+  .expand-icon span:last-child {
+    transform:
+      translate(-50%, -50%)
+      rotate(90deg);
+  }
+
+  .experience-card[open]
+  .expand-icon span:last-child {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg);
+  }
+
+  /* Employment metadata */
+
+  .job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+
+    margin-top: 22px;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #a9b1d6;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .meta-item svg {
+    color: var(--experience-color);
+    flex-shrink: 0;
+  }
+
+  .job-summary {
+    color: #a9b1d6;
+    font-size: 14px;
+    line-height: 1.85;
+
+    margin-top: 20px;
+  }
+
+  /* Technology tags */
+
+  .preview-technologies,
+  .all-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 20px;
+  }
+
+  .technology-tag {
+    color: var(--experience-color);
+    font-size: 11px;
+
+    padding: 6px 10px;
+    border-radius: 5px;
+
+    background: color-mix(
+      in srgb,
+      var(--experience-color) 8%,
+      transparent
+    );
+
+    border: 1px solid color-mix(
+      in srgb,
+      var(--experience-color) 25%,
+      transparent
+    );
+  }
+
+  .more-technologies {
+    padding: 6px 10px;
+    color: #a9b1d6;
+    font-size: 11px;
+  }
+
+  .experience-card[open] .preview-technologies {
+    display: none;
+  }
+
+  /* Expanded experience */
+
+  .experience-details {
+    margin: 0 28px;
+    padding: 25px 0 30px;
+
+    border-top: 1px solid rgba(122, 162, 247, 0.15);
+  }
+
+  .detail-heading {
+    color: var(--experience-color);
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .contribution-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    padding: 0;
+    margin: 20px 0 0;
+    list-style: none;
+  }
+
+  .contribution-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    color: #c0caf5;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .contribution-marker {
+    color: var(--experience-color);
+    flex-shrink: 0;
+  }
+
+  .technology-heading {
+    margin-top: 28px;
+  }
+
+  /* Timeline ending */
+
+  .timeline-ending {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    color: #7dcfff;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    margin-top: 35px;
+  }
+
+  .ending-dot {
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+    border: 2px solid #7dcfff;
+
+    box-shadow: 0 0 15px rgba(125, 207, 255, 0.35);
+  }
+
+  /* Responsive design */
+
+  @media (max-width: 768px) {
+
+    .experience-section {
+      padding: 80px 5%;
+    }
+
+    .experience-summary {
+      padding: 20px;
+    }
+
+    .experience-details {
+      margin: 0 20px;
+    }
+
+    .career-overview {
+      gap: 10px;
+    }
+
+    .overview-item {
+      padding: 18px 12px;
+    }
+
+    .overview-item strong {
+      font-size: 25px;
+    }
+
+    .overview-item span {
+      font-size: 11px;
+    }
+
+  }
+
+  @media (max-width: 480px) {
+
+    .experience-section {
+      padding: 75px 20px;
+    }
+
+    .experience-timeline {
+      padding-left: 23px;
+    }
+
+    .experience-timeline::before {
+      left: 5px;
+    }
+
+    .timeline-marker {
+      left: -23px;
+      width: 12px;
+      height: 12px;
+    }
+
+    .timeline-marker span {
+      width: 6px;
+      height: 6px;
+    }
+
+    .company-header {
+      gap: 12px;
+    }
+
+    .company-logo {
+      width: 45px;
+      height: 45px;
+    }
+
+    .company-information h3 {
+      font-size: 17px;
+    }
+
+    .job-role {
+      font-size: 12px;
+    }
+
+    .expand-icon {
+      width: 25px;
+      height: 25px;
+    }
+
+    .experience-summary {
+      padding: 16px;
+    }
+
+    .experience-details {
+      margin: 0 16px;
+    }
+
+    .filter-button {
+      padding: 8px 12px;
+      font-size: 11px;
+    }
+
+    .job-meta {
+      flex-direction: column;
+    }
+
+    .career-overview {
+      grid-template-columns: 1fr;
+    }
+
+    .overview-item {
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .experience-card,
+    .filter-button,
+    .expand-icon span {
+      transition: none;
+    }
+
+  }
+
+</style>
