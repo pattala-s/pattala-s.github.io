@@ -3,17 +3,44 @@
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
 ---
 
 <Layout
   title="Srinidhi Pattala | Robotics & Software Engineer"
   description="Robotics and software engineering portfolio featuring autonomous systems, robotic manipulation, perception, simulation and physical AI."
 >
+
   <Navbar />
 
   <main>
+
     <Hero />
 
-    <!-- Upcoming professional sections -->
+    <About />
+
+    <!-- Upcoming sections -->
+
+    <!-- Professional Experience -->
+
+    <!-- Engineering Projects -->
+
+    <!-- Technical DNA -->
+
+    <!-- Education and Certifications -->
+
+    <!-- Engineering Playground -->
+
+    <!-- Contact -->
+
   </main>
+
 </Layout>
+
+<script>
+  import {
+    initializeScrollAnimations
+  } from "../animations/scrollAnimations";
+
+  initializeScrollAnimations();
+</script>
