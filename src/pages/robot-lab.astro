@@ -1,0 +1,122 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import RobotScene from "../three/RobotScene";
+---
+
+<Layout title="Robotics Lab | Srinidhi Pattala">
+
+  <main class="lab">
+
+    <a href="/" class="back-link">
+      ← Back to homepage
+    </a>
+
+    <header>
+      <p class="label">
+        ENGINEERING LAB / EXPERIMENT 001
+      </p>
+
+      <h1>Robotic Manipulator.</h1>
+
+      <p class="description">
+        An interactive robotic manipulator demonstrating
+        hierarchical transformations, joint trajectories,
+        real-time telemetry and manual joint control.
+      </p>
+
+      <div class="tech-stack">
+        <span>TypeScript</span>
+        <span>React</span>
+        <span>Three.js</span>
+        <span>WebGL</span>
+        <span>Robot Kinematics</span>
+      </div>
+    </header>
+
+    <div class="scene">
+      <RobotScene client:only="react" />
+    </div>
+
+    <div class="instructions">
+      <span>DRAG — Rotate camera</span>
+      <span>SCROLL — Zoom</span>
+      <span>MODE — Switch joint control</span>
+    </div>
+
+  </main>
+
+</Layout>
+
+<style>
+  .lab {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .back-link {
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  header {
+    margin: 40px 0 25px;
+  }
+
+  .label {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  h1 {
+    margin: 15px 0;
+    font-size: clamp(36px, 6vw, 75px);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: var(--color-white);
+  }
+
+  .description {
+    max-width: 750px;
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .tech-stack span {
+    padding: 6px 12px;
+    border: 1px solid rgba(122, 162, 247, 0.2);
+    border-radius: 6px;
+    color: var(--color-primary);
+    background: rgba(122, 162, 247, 0.05);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .scene {
+    overflow: hidden;
+    border: 1px solid rgba(122, 162, 247, 0.2);
+    border-radius: 20px;
+  }
+
+  .instructions {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-text-muted);
+  }
+</style>
