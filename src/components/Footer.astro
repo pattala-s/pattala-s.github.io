@@ -1,0 +1,16 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+const links = [{label:'About',href:'/#about'},{label:'Experience',href:'/#experience'},{label:'Projects',href:'/#projects'},{label:'Tech Stack',href:'/#skills'},{label:'Education',href:'/#education'},{label:'Robotics Lab',href:'/robot-lab'},{label:'Contact',href:'/#contact'}];
+---
+<footer class="footer">
+ <div class="inner">
+  <div class="top"><div><a class="brand" href="/#home" aria-label="Portfolio home">&lt;SP/&gt;</a><h2>{profile.fullName}</h2><p>{profile.title}</p></div><a class="back" href="/#home">Back to top ↑</a></div>
+  <nav aria-label="Footer navigation">{links.map(link=><a href={link.href}>{link.label}</a>)}</nav>
+  <div class="bottom"><div><p>© {year} {profile.fullName}. Designed & engineered with care.</p><p class="stack">Astro · TypeScript · Three.js · GSAP</p></div><div class="social"><a href={profile.social.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={profile.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
+  <p class="status">● SYSTEM OPERATIONAL</p>
+ </div>
+</footer>
+<style>
+ .footer{border-top:1px solid #414868;background:#10121d;padding:48px 6% 30px}.inner{max-width:1300px;margin:auto}.top,.bottom{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.brand{font:700 1.6rem var(--font-mono,monospace);color:#7aa2f7;text-decoration:none}.top h2{color:white;font-size:1.3rem;margin:10px 0 4px}.top p,.bottom p{color:#a9b1d6;font-size:.85rem}.back{border:1px solid #414868;padding:12px 18px;border-radius:9px;color:#7dcfff;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:18px 26px;padding:28px 0;margin:20px 0;border-top:1px solid #414868;border-bottom:1px solid #414868}nav a,.social a{color:#c0caf5;font-size:.85rem;text-decoration:none}a:hover{color:#7dcfff}.social{display:flex;gap:20px}.stack{margin-top:8px;font-family:var(--font-mono,monospace)}.status{font: .72rem var(--font-mono,monospace);color:#9ece6a;margin-top:25px}@media(max-width:600px){.footer{padding:35px 5%}.top,.bottom{align-items:flex-start;flex-direction:column}}
+</style>
