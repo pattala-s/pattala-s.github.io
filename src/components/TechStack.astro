@@ -1,0 +1,73 @@
+---
+import { skillGroups, allSkills } from '../data/skills';
+const short = ['CODE','ROS2','SIM','AI','VISION','NAV','CTRL','HW','COMMS','SW','CI/CD','TOOLS'];
+---
+<section id="skills" class="dna" data-scroll-reveal>
+  <div class="wrap">
+    <p class="eyebrow">04 ━ TECHNICAL DNA</p>
+    <h2>Inside My <span>Engineering Stack.</span></h2>
+    <p class="intro">Explore the languages, frameworks, algorithms and hardware behind my engineering projects.</p>
+    <div class="stats"><div><strong>{skillGroups.length}</strong> Technical modules</div><div><strong>{allSkills.length}</strong> Technologies & concepts</div><div><strong>●</strong> System online</div></div>
+    <div class="board" aria-hidden="true">
+      <svg viewBox="0 0 800 320" class="circuit">
+        <defs><pattern id="dna-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#414868" stroke-width="0.5"/></pattern></defs>
+        <rect width="800" height="320" fill="url(#dna-grid)"/>
+        {skillGroups.map((g,i)=>{const left=i<6;const y=30+(i%6)*52;return <g data-circuit={g.id} style={`--module-color:${g.color}`} class:list={['circuit-node',{active:i===0}]}><path class="trace" d={`M${left?320:480} 160 H${left?240:560} V${y} H${left?145:655}`} fill="none" stroke={g.color} stroke-width="2"/><rect x={left?35:655} y={y-18} width="110" height="36" rx="5" fill="#1a1b26" stroke={g.color}/><text x={left?90:710} y={y+5} text-anchor="middle" fill={g.color} font-size="13">{short[i] || g.id}</text></g>})}
+        <rect x="320" y="90" width="160" height="140" rx="12" fill="#1a1b26" stroke="#7dcfff" stroke-width="2"/>
+        <rect x="330" y="100" width="140" height="120" rx="8" fill="#24283b" stroke="#414868"/>
+        <text x="400" y="153" text-anchor="middle" fill="#7dcfff" font-size="36" font-weight="bold">SP</text><text x="400" y="179" text-anchor="middle" fill="#bb9af7" font-size="12">ENGINEERING CORE</text><text x="400" y="200" text-anchor="middle" fill="#9ece6a" font-size="11">● ONLINE</text>
+      </svg>
+    </div>
+    <div class="toolbar"><label for="skill-search">SEARCH TECHNOLOGIES</label><input id="skill-search" type="search" placeholder="Search C++, ROS2, LiDAR…"/><button type="button" data-clear>Reset</button></div>
+    <p class="count" data-skill-count aria-live="polite">{allSkills.length} unique technologies · {skillGroups.length} modules</p>
+    <div class="modules" aria-label="Technical modules">
+      {skillGroups.map((g,i)=><button type="button" class:list={['module',{active:i===0}]} data-module={g.id} aria-pressed={i===0?'true':'false'} style={`--module-color:${g.color}`}><span class="module-code">{short[i] || 'TECH'} / {String(i+1).padStart(2,'0')}</span><strong>{g.title}</strong><span class="module-count">{g.skills.length} technologies</span></button>)}
+    </div>
+    <div class="panels">
+      {skillGroups.map((g,i)=><article class="panel" data-panel={g.id} style={`--module-color:${g.color}`}><h3>{g.title}</h3><p>{g.description}</p><div class="tags">{g.skills.map(s=><span data-skill>{s}</span>)}</div></article>)}
+    </div>
+    <p data-empty hidden>No matching technologies. Try another search.</p>
+  </div>
+</section>
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  const root = document.querySelector<HTMLElement>('#skills');
+  if(root){
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-module]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const search = root.querySelector<HTMLInputElement>('#skill-search');
+    const count = root.querySelector<HTMLElement>('[data-skill-count]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    let selected = buttons[0]?.dataset.module;
+    function render(){
+      const q = search?.value.trim().toLowerCase() || '';
+      const matches = new Set<string>();
+      let visible = 0;
+      panels.forEach(panel=>{
+        const tags = [...panel.querySelectorAll<HTMLElement>('[data-skill]')];
+        const groupMatch = (panel.querySelector('h3')?.textContent || '').toLowerCase().includes(q);
+        const found = tags.filter(tag=>!q || groupMatch || (tag.textContent || '').toLowerCase().includes(q));
+        const foundSet = new Set(found);
+        tags.forEach(tag=>{tag.hidden = !foundSet.has(tag);});
+        found.forEach(tag=>matches.add(tag.textContent || ''));
+        const hasMatch = found.length>0;
+        if(hasMatch) visible++;
+        panel.hidden = q ? !hasMatch : panel.dataset.panel !== selected;
+        const button = buttons.find(b=>b.dataset.module===panel.dataset.panel);
+        if(button){button.hidden=!!q&&!hasMatch;const active=!q&&button.dataset.module===selected;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));}
+      });
+      root?.querySelectorAll('[data-circuit]').forEach(node=>node.classList.toggle('active',!q&&node.getAttribute('data-circuit')===selected));
+      if(count) count.textContent=`${matches.size} unique technologies · ${visible} modules${q?' matching':''}`;
+      if(empty) empty.hidden=visible!==0;
+      requestAnimationFrame(()=>ScrollTrigger.refresh());
+    }
+    buttons.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.module;if(search)search.value='';render();}));
+    search?.addEventListener('input',render);
+    root.querySelector('[data-clear]')?.addEventListener('click',()=>{if(search)search.value='';selected=buttons[0]?.dataset.module;render();});
+    render();
+  }
+</script>
+<style>
+  .dna{padding:110px 6%;scroll-margin-top:100px;background:radial-gradient(ellipse at 50% 30%,#7aa2f70a,transparent 65%)}
+  .wrap{max-width:1300px;margin:auto}.eyebrow{font:12px var(--font-mono);letter-spacing:3px;color:#7dcfff;margin-bottom:20px}h2{font-size:clamp(36px,5vw,65px);font-weight:700;letter-spacing:-.045em;line-height:1.15;color:white}h2 span{background:linear-gradient(120deg,#7aa2f7,#bb9af7,#7dcfff);background-clip:text;color:transparent}.intro{color:#a9b1d6;line-height:1.8;margin:16px 0 28px;max-width:720px}.stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}.stats div{flex:1;min-width:150px;padding:18px;background:#1a1b26;border:1px solid #414868;border-radius:10px;color:#a9b1d6;font-size:13px}.stats strong{display:block;color:#7dcfff;font:700 26px var(--font-mono);margin-bottom:8px}.board{border:1px solid #414868;border-radius:14px;background:#10121d;overflow:hidden;margin-bottom:28px}.circuit{display:block;width:100%;max-height:400px;font-family:var(--font-mono)}.circuit-node{opacity:.4;transition:opacity .25s}.circuit-node.active{opacity:1}.circuit-node.active .trace{stroke-dasharray:8 6;animation:signal 1s linear infinite;filter:drop-shadow(0 0 4px var(--module-color))}@keyframes signal{to{stroke-dashoffset:-28}}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.toolbar label{font:11px var(--font-mono);color:#7dcfff;letter-spacing:1px}.toolbar input{flex:1;min-width:180px;background:#1a1b26;border:1px solid #414868;border-radius:8px;padding:12px;color:#c0caf5}.toolbar button{padding:10px 16px;color:#bb9af7;border:1px solid #414868;border-radius:8px;cursor:pointer}.count{font:12px var(--font-mono);color:#a9b1d6;margin:16px 0}.modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.module{text-align:left;display:flex;flex-direction:column;gap:10px;padding:18px;background:#1a1b26;border:1px solid #414868;border-radius:10px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;min-width:0}.module:hover,.module.active{border-color:var(--module-color);background:color-mix(in srgb,var(--module-color) 10%,#1a1b26)}.module:hover{transform:translateY(-3px)}.module-code{font:11px var(--font-mono);color:var(--module-color)}.module strong{color:#c0caf5;font-size:15px;overflow-wrap:anywhere}.module-count{color:#a9b1d6;font-size:11px}.panels{display:grid;gap:14px;margin-top:24px}.panel{padding:26px;background:#1a1b26;border:1px solid var(--module-color);border-radius:12px}.panel h3{font-size:22px;color:var(--module-color);font-weight:600}.panel p{color:#a9b1d6;line-height:1.7;margin:10px 0 18px}.tags{display:flex;flex-wrap:wrap;gap:9px}.tags span{padding:7px 12px;border-radius:5px;border:1px solid color-mix(in srgb,var(--module-color) 35%,transparent);background:color-mix(in srgb,var(--module-color) 8%,transparent);color:var(--module-color);font:12px var(--font-mono)}[hidden]{display:none!important}[data-empty]{padding:20px;color:#a9b1d6}button:focus-visible,input:focus-visible{outline:2px solid #7dcfff;outline-offset:3px}@media(max-width:900px){.modules{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.dna{padding:75px 5%}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.module{padding:12px}.panel{padding:18px}.toolbar label{width:100%}.board{margin-bottom:20px}}@media(prefers-reduced-motion:reduce){.module,.circuit-node{transition:none}.circuit-node.active .trace{animation:none}.module:hover{transform:none}}
+</style>
