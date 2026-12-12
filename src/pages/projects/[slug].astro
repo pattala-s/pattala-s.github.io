@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import { projects, type Project } from '../../data/projects';
+export function getStaticPaths(){return projects.map(project=>({params:{slug:project.id},props:{project}}));}
+interface Props { project: Project }
+const { project } = Astro.props;
+const related = projects.filter(p=>p.id!==project.id && p.category===project.category).slice(0,3);
+const sections = [{title:'Technical Contributions',items:project.highlights},{title:'Engineering Challenges',items:project.challenges},{title:'Outcomes & Learnings',items:project.outcomes}];
+---
+<Layout title={`${project.title} | Srinidhi Pattala`} description={project.description}>
+ <Navbar/>
+ <main class="case-study">
+  <a class="back" href="/#projects">← Back to all projects</a>
+  <header><div class="label">{project.category} / {project.type}</div><h1>{project.title}</h1><h2>{project.subtitle}</h2><p>{project.description}</p></header>
+  {project.image && <img class="hero-image" src={project.image} alt={project.title} decoding="async"/>}
+  <section class="panel"><h2>Technologies & Tools</h2><div class="tags">{project.technologies.map(t=><span>{t}</span>)}</div></section>
+  {sections.map(s=>s.items.length>0 && <section class="panel"><h2>{s.title}</h2><ul>{s.items.map(item=><li>{item}</li>)}</ul></section>)}
+  {project.gallery.length>0 && <section class="panel"><h2>Project Gallery</h2><div class="gallery">{project.gallery.map((src,i)=><img src={src} alt={`${project.title} — project image ${i+1}`} loading="lazy" decoding="async"/>)}</div></section>}
+  {(project.github||project.video) && <section class="panel"><h2>Project Resources</h2><div class="links">{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>}{project.video && <a href={project.video} target="_blank" rel="noopener noreferrer">Project video ↗</a>}</div></section>}
+  {related.length>0 && <section class="panel"><h2>Related Projects</h2><div class="links">{related.map(p=><a href={`/projects/${p.id}/`}>{p.title} ↗</a>)}</div></section>}
+  <a class="back" href="/#projects">← Explore more engineering projects</a>
+ </main>
+</Layout>
+<style>
+.case-study{max-width:1100px;margin:auto;padding:145px 6% 80px}.back{display:inline-block;color:#7aa2f7;font-family:var(--font-mono);font-size:13px;margin-bottom:25px}.label{text-transform:uppercase;font-family:var(--font-mono);font-size:12px;letter-spacing:2px;color:#7dcfff}header{margin:20px 0 35px}h1{font-size:clamp(36px,6vw,72px);line-height:1.1;color:white;font-weight:700;margin:18px 0}header h2{color:#bb9af7;font-size:clamp(18px,3vw,26px)}header p{margin-top:20px;color:#a9b1d6;line-height:1.9}.hero-image{width:100%;max-height:550px;object-fit:contain;background:#1a1b26;border-radius:15px;margin-bottom:25px}.panel{background:#1a1b26;border:1px solid #414868;border-radius:14px;padding:clamp(18px,4vw,32px);margin-bottom:22px}.panel h2{font-size:23px;color:#fff;font-weight:600;margin-bottom:18px}.panel ul{padding-left:20px;list-style:disc;color:#c0caf5;line-height:1.8}.panel li+li{margin-top:12px}.panel li::marker{color:#7dcfff}.tags,.links{display:flex;flex-wrap:wrap;gap:10px}.tags span,.links a{padding:8px 12px;border:1px solid #7aa2f755;border-radius:6px;color:#7aa2f7;font-size:13px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:15px}.gallery img{width:100%;border-radius:8px;object-fit:contain}.links a:hover{border-color:#bb9af7;color:#bb9af7}
+</style>

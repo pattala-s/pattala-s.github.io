@@ -1,0 +1,24 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project; index: number }
+const { project, index } = Astro.props;
+const colors: Record<string,string> = {'Robotic Manipulation':'#7dcfff','Autonomous Navigation':'#7aa2f7','Computer Vision':'#e0af68','Robot Learning':'#9ece6a','Control Systems':'#f7768e','Sensor Fusion':'#2ac3de','Humanoid Robotics':'#bb9af7','Industrial Automation':'#ff9e64'};
+const color = colors[project.category] || '#7aa2f7';
+---
+<article class="project-card" data-project-card data-category={project.category} data-type={project.type} data-featured={String(project.featured)} style={`--accent:${color}`}>
+  <a class="cover" href={`/projects/${project.id}/`} aria-label={`Explore ${project.title}`}>
+    {project.image ? <img src={project.image} alt={project.title} loading="lazy" decoding="async"/> : <div class="placeholder" aria-hidden="true"><svg viewBox="0 0 240 120" fill="none" stroke="currentColor"><path d="M20 90H65L90 35H145L175 90H220" stroke-width="2"/><path d="M65 90L145 35M90 35L175 90M90 35V15M175 90V110" opacity=".45"/><g fill="#1a1b26" stroke-width="2"><circle cx="65" cy="90" r="8"/><circle cx="90" cy="35" r="8"/><circle cx="145" cy="35" r="8"/><circle cx="175" cy="90" r="8"/></g></svg><span>ENGINEERING / {String(index+1).padStart(2,'0')}</span></div>}
+    {project.featured && <span class="featured">FEATURED</span>}
+  </a>
+  <div class="content">
+    <div class="meta">{project.category} <span> / {project.type}</span></div>
+    <h3><a href={`/projects/${project.id}/`}>{project.title}</a></h3>
+    <p class="subtitle">{project.subtitle}</p>
+    <p class="description">{project.description}</p>
+    <div class="tags">{project.technologies.slice(0,5).map(t=><span>{t}</span>)}{project.technologies.length>5 && <span>+{project.technologies.length-5}</span>}</div>
+    <a class="explore" href={`/projects/${project.id}/`}>Explore project <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<style>
+.project-card{display:flex;flex-direction:column;min-width:0;background:#1a1b26;border:1px solid #414868;border-radius:15px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}.project-card[hidden]{display:none}.project-card:hover,.project-card:focus-within{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 12px 35px #0005}.cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#151622}.cover img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.project-card:hover img{transform:scale(1.04)}.placeholder{height:100%;display:grid;place-content:center;justify-items:center;color:var(--accent);background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%),linear-gradient(#7aa2f70c 1px,transparent 1px),linear-gradient(90deg,#7aa2f70c 1px,transparent 1px);background-size:auto,24px 24px,24px 24px}.placeholder svg{width:150px;max-width:100%}.placeholder span,.meta,.featured{font-family:var(--font-mono);font-size:10px;letter-spacing:1px}.featured{position:absolute;top:12px;right:12px;background:#0b0d17e8;color:#e0af68;padding:6px 9px;border:1px solid #e0af6855;border-radius:5px}.content{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}.meta{color:var(--accent);text-transform:uppercase}.meta span{color:#a9b1d6}h3{font-size:22px;line-height:1.25;color:white;font-weight:650}h3 a:hover{color:var(--accent)}.subtitle{font-size:13px;color:var(--accent)}.description{font-size:14px;line-height:1.7;color:#a9b1d6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.tags span{font-size:11px;color:var(--accent);padding:5px 8px;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:5px}.explore{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:15px;border-top:1px solid #414868;color:var(--accent);font-size:13px;font-weight:600}@media(prefers-reduced-motion:reduce){.project-card,.cover img{transition:none}.project-card:hover,.project-card:focus-within,.project-card:hover img{transform:none}}
+</style>

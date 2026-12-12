@@ -1,0 +1,55 @@
+---
+import { projects } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+const categories = [...new Set(projects.map(p=>p.category))];
+const types = [...new Set(projects.map(p=>p.type))];
+const ordered = [...projects].sort((a,b)=>Number(b.featured)-Number(a.featured));
+---
+<section id="projects" class="projects-section">
+ <div class="container">
+  <header data-scroll-reveal><div class="label">03 ━ ENGINEERING PROJECTS</div><h2>From Concepts to <span>Reality.</span></h2><p>Exploring robotics, autonomous systems, intelligent perception and physical AI through hands-on engineering.</p></header>
+  <div class="stats" data-scroll-reveal>{[{n:projects.length,t:'Engineering Projects'},{n:categories.length,t:'Technical Domains'},{n:types.length,t:'Project Types'}].map(s=><div><strong>{String(s.n).padStart(2,'0')}</strong><span>{s.t}</span></div>)}</div>
+  <div class="filters" data-scroll-reveal>
+   <label>SEARCH PROJECTS<input type="search" id="project-search" placeholder="Search projects or technologies…"/></label>
+   <label>PROJECT TYPE<select id="project-type"><option value="All">All types</option>{types.map(t=><option value={t}>{t}</option>)}</select></label>
+   <label class="featured-filter"><input type="checkbox" id="project-featured"/> Featured only</label>
+   <div class="categories" role="group" aria-label="Project category">{['All',...categories].map(c=><button type="button" data-project-filter={c} aria-pressed={c==='All'?'true':'false'}>{c}</button>)}</div>
+  </div>
+  <div class="toolbar"><span id="project-count" aria-live="polite">Showing {projects.length} projects</span><button type="button" id="project-reset">Reset filters</button></div>
+  <div class="project-grid">{ordered.map((project,index)=><ProjectCard project={project} index={index}/>)}</div>
+  <p id="project-empty" hidden>No projects match your filters. Try another search or reset the filters.</p>
+ </div>
+</section>
+<script>
+ import { ScrollTrigger } from 'gsap/ScrollTrigger';
+ const root = document.querySelector<HTMLElement>('#projects');
+ if(root){
+  const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-project-filter]'));
+  const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-project-card]'));
+  const search = root.querySelector<HTMLInputElement>('#project-search')!;
+  const type = root.querySelector<HTMLSelectElement>('#project-type')!;
+  const featured = root.querySelector<HTMLInputElement>('#project-featured')!;
+  const count = root.querySelector<HTMLElement>('#project-count')!;
+  const empty = root.querySelector<HTMLElement>('#project-empty')!;
+  let category = 'All';
+  function update(){
+   const query = search.value.trim().toLowerCase();
+   let visible = 0;
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.projectFilter===category)));
+   cards.forEach(card=>{
+    const show = (category==='All'||card.dataset.category===category)&&(type.value==='All'||card.dataset.type===type.value)&&(!featured.checked||card.dataset.featured==='true')&&(!query||(card.textContent||'').toLowerCase().includes(query));
+    card.hidden=!show; if(show) visible++;
+   });
+   count.textContent=`Showing ${visible} ${visible===1?'project':'projects'}`;
+   empty.hidden=visible!==0;
+   requestAnimationFrame(()=>ScrollTrigger.refresh());
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.projectFilter||'All';update();}));
+  search.addEventListener('input',update);type.addEventListener('change',update);featured.addEventListener('change',update);
+  root.querySelector('#project-reset')?.addEventListener('click',()=>{category='All';search.value='';type.value='All';featured.checked=false;update();});
+  update();
+ }
+</script>
+<style>
+.projects-section{padding:110px 6%;scroll-margin-top:100px;background:radial-gradient(ellipse at 90% 10%,#bb9af70a,transparent 45%)}.container{max-width:1300px;margin:auto}.label{font-family:var(--font-mono);font-size:12px;letter-spacing:3px;color:#7dcfff;margin-bottom:20px}h2{font-size:clamp(36px,5vw,65px);line-height:1.15;letter-spacing:-.045em;color:white;font-weight:700}h2 span{background:linear-gradient(120deg,#7aa2f7,#bb9af7,#7dcfff);background-clip:text;color:transparent}header p{max-width:700px;margin-top:16px;color:#a9b1d6;line-height:1.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:36px 0}.stats div{display:flex;flex-direction:column;gap:8px;background:#1a1b26;border:1px solid #414868;border-radius:12px;padding:20px}.stats strong{font-family:var(--font-mono);font-size:30px;color:#7dcfff}.stats span{font-size:13px;color:#a9b1d6}.filters{display:flex;flex-wrap:wrap;align-items:end;gap:16px}.filters label{display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:11px;color:#7dcfff}.filters label:first-child{flex:1;min-width:200px}.filters input[type=search],select{width:100%;background:#1a1b26;color:#c0caf5;border:1px solid #414868;border-radius:7px;padding:12px;font-size:13px}.filters .featured-filter{flex-direction:row;align-items:center;padding:12px 0;color:#c0caf5}.categories{display:flex;flex-wrap:wrap;gap:8px;width:100%}.categories button{padding:9px 13px;border:1px solid #414868;border-radius:7px;color:#a9b1d6;background:#1a1b26;font-size:12px;cursor:pointer}.categories button[aria-pressed=true],.categories button:hover{border-color:#7aa2f7;color:#7aa2f7;background:#7aa2f71a}.toolbar{display:flex;justify-content:space-between;gap:12px;margin:25px 0;font-family:var(--font-mono);font-size:12px;color:#a9b1d6}.toolbar button{color:#bb9af7;cursor:pointer}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}#project-empty{padding:40px 15px;text-align:center;color:#a9b1d6}@media(max-width:1000px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.projects-section{padding:75px 20px}.project-grid{grid-template-columns:1fr}.stats{gap:8px}.stats div{padding:12px}.stats strong{font-size:24px}.stats span{font-size:11px}}
+</style>
