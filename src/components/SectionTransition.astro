@@ -1,0 +1,47 @@
+---
+interface Props { module: string; label: string; color?: string; }
+const { module: moduleId, label, color = '#7dcfff' } = Astro.props;
+---
+<div class="section-transition" style={`--signal:${color}`} data-module-transition aria-hidden="true">
+  <div class="transition-meta"><span>MODULE {moduleId}</span><span>{label.toUpperCase()}</span><span class="status">● ONLINE</span></div>
+  <div class="circuit">
+    <svg viewBox="0 0 1000 90" preserveAspectRatio="none" fill="none">
+      <path class="trace" d="M0 15 H280 L310 45 H690 L720 15 H1000 M0 75 H280 L310 45 M690 45 L720 75 H1000" />
+      <path class="signal" d="M0 15 H280 L310 45 H690 L720 15 H1000" />
+      <path class="signal secondary" d="M0 75 H280 L310 45 H690 L720 75 H1000" />
+      <circle cx="280" cy="15" r="4"/><circle cx="720" cy="75" r="4"/>
+    </svg>
+    <div class="module-core"><span class="shutter left"></span><div class="blocks">{Array.from({length: 12}, (_, i) => <i style={`--i:${i}`}></i>)}</div><span class="shutter right"></span><span class="scan"></span></div>
+  </div>
+</div>
+<style>
+.section-transition{width:min(88%,1300px);margin:0 auto;padding:24px 0;pointer-events:none;color:var(--signal)}
+.transition-meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono,monospace);font-size:10px;letter-spacing:.15em;opacity:.8}
+.status{color:#9ece6a}.circuit{height:90px;position:relative;display:grid;place-items:center;overflow:hidden}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible} .trace,.signal{stroke:var(--signal);stroke-width:1.3;vector-effect:non-scaling-stroke}.trace{opacity:.23}.signal{stroke-dasharray:12 160;opacity:.65;animation:flow 3s linear infinite}.secondary{animation-direction:reverse;opacity:.4}circle{fill:var(--signal)}
+.module-core{position:relative;width:min(260px,42%);height:34px;border:1px solid var(--signal);background:#1a1b26;display:grid;place-items:center;overflow:hidden;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.blocks{display:flex;gap:4px;width:80%;height:10px}.blocks i{flex:1;background:var(--signal);opacity:.65}.shutter{position:absolute;top:0;bottom:0;width:50%;background:#24283b;z-index:2;transform:scaleX(0)}.left{left:0;transform-origin:left}.right{right:0;transform-origin:right}.scan{position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--signal),transparent);width:30%;opacity:.25;animation:scan 3s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-344}}@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(440%)}}
+.section-transition:not(.is-visible) .signal,.section-transition:not(.is-visible) .scan{animation-play-state:paused}
+@media(max-width:600px){.section-transition{padding:12px 0}.transition-meta{font-size:8px;letter-spacing:.04em}.circuit{height:65px}.blocks{gap:2px}.module-core{height:26px}}
+@media(prefers-reduced-motion:reduce){.signal,.scan{animation:none}.scan{display:none}}
+</style>
+<script>
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+const transitions = document.querySelectorAll<HTMLElement>('[data-module-transition]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => entry.target.classList.toggle('is-visible', entry.isIntersecting));
+});
+transitions.forEach(element => observer.observe(element));
+const media = gsap.matchMedia();
+media.add('(prefers-reduced-motion: no-preference)', () => {
+  transitions.forEach(element => {
+    const timeline = gsap.timeline({scrollTrigger:{trigger:element,start:'top 88%',once:true}});
+    timeline.fromTo(element.querySelectorAll('.shutter'),{scaleX:1},{scaleX:0,duration:.65,ease:'power3.inOut'})
+      .fromTo(element.querySelectorAll('.blocks i'),{opacity:.1,scaleY:.2},{opacity:.85,scaleY:1,duration:.25,stagger:.045,ease:'power2.out'},'-=.25')
+      .fromTo(element.querySelectorAll('.transition-meta'),{opacity:.2,y:5},{opacity:.8,y:0,duration:.35},'-=.2');
+  });
+});
+</script>

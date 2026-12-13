@@ -12,6 +12,7 @@ import Education from "../components/Education.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import ScrollInterface from "../components/ScrollInterface.astro";
+import SectionTransition from "../components/SectionTransition.astro";
 ---
 
 <Layout
@@ -21,32 +22,60 @@ import ScrollInterface from "../components/ScrollInterface.astro";
 
   <Navbar />
   <ScrollInterface />
-  <main>
+  
+<main>
 
-    <!-- Section 00: Cinematic Homepage -->
-    <Hero />
+  <Hero />
 
-    <!-- Section 01: About Me -->
-    <About />
+  <SectionTransition
+    module="01"
+    label="Engineering Profile"
+    color="#7aa2f7"
+  />
 
-    <!-- Section 02: Professional Experience -->
-    <Experience />
+  <About />
 
-    <!-- Section 03: Engineering Projects -->
-    <Projects />
+  <SectionTransition
+    module="02"
+    label="Professional Experience"
+    color="#bb9af7"
+  />
 
-    <!-- Section 04: Technical DNA -->
-    <TechStack />
+  <Experience />
 
-    <!-- Section 05: Education & Certifications -->
-    <Education />
+  <SectionTransition
+    module="03"
+    label="Engineering Projects"
+    color="#7dcfff"
+  />
 
-    <!-- Future Section: Engineering Playground -->
+  <Projects />
 
-    <!-- Section 06: Contact -->
-    <Contact />
+  <SectionTransition
+    module="04"
+    label="Technical DNA"
+    color="#9ece6a"
+  />
 
-  </main>
+  <TechStack />
+
+  <SectionTransition
+    module="05"
+    label="Academic Credentials"
+    color="#e0af68"
+  />
+
+  <Education />
+
+  <SectionTransition
+    module="06"
+    label="Communication Interface"
+    color="#bb9af7"
+  />
+
+  <Contact />
+
+</main>
 
   <Footer />
 
