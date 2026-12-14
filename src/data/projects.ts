@@ -1,4 +1,3 @@
-
 export type ProjectCategory =
   | "Robotic Manipulation"
   | "Autonomous Navigation"
@@ -104,8 +103,15 @@ export const projects: Project[] = [
       "Identified manipulation limitations that required human intervention during the final demonstration.",
     ],
 
-    image: "",
-    gallery: [],
+    image: "/images/projects/liquibot/5.png",
+    gallery: [
+      "/images/projects/liquibot/6.png",
+      "/images/projects/liquibot/7.png",
+      "/images/projects/liquibot/8.png",
+      "/images/projects/liquibot/9.png",
+      "/images/projects/liquibot/10.png",
+      "/images/projects/liquibot/11.png",
+    ],
     featured: true,
   },
 
@@ -168,8 +174,12 @@ export const projects: Project[] = [
       "Integrated exploration, localization, navigation, and perception into a unified robotic system.",
     ],
 
-    image: "",
-    gallery: [],
+    image: "/images/projects/disaster-response-robot/1.jpg",
+    gallery: [
+      "/images/projects/disaster-response-robot/2.png",
+      "/images/projects/disaster-response-robot/3.png",
+      "/images/projects/disaster-response-robot/4.png",
+    ],
     featured: true,
   },
 
@@ -225,7 +235,7 @@ export const projects: Project[] = [
       "Evaluated locomotion stability and energy efficiency.",
     ],
 
-    image: "",
+    image: "/images/projects/three-link-biped/12.png",
     gallery: [],
     featured: false,
   },
@@ -342,8 +352,11 @@ export const projects: Project[] = [
       "Evaluated vision-based diameter measurement.",
     ],
 
-    image: "",
-    gallery: [],
+    image: "/images/projects/wood-log-measurement/18.png",
+    gallery: [
+      "/images/projects/wood-log-measurement/19.png",
+      "/images/projects/wood-log-measurement/20.png",
+    ],
     featured: false,
   },
 
@@ -523,8 +536,13 @@ export const projects: Project[] = [
       "Evaluated state-estimation behavior during GNSS interruptions.",
     ],
 
-    image: "",
-    gallery: [],
+    image: "/images/projects/ekf-sensor-fusion/13.png",
+    gallery: [
+      "/images/projects/ekf-sensor-fusion/14.png",
+      "/images/projects/ekf-sensor-fusion/15.png",
+      "/images/projects/ekf-sensor-fusion/16.jpg",
+      "/images/projects/ekf-sensor-fusion/17.png",
+    ],
     featured: true,
   },
 
@@ -844,9 +862,181 @@ export const projects: Project[] = [
       "Evaluated hybrid locomotion through simulation and HIL experimentation.",
     ],
 
-    image: "",
+    image: "/images/projects/hybrid-quadruped/31.png",
     gallery: [],
     featured: true,
+  },
+
+  // ==========================================
+  // 14. WEED CONTROL ROBOT
+  // ==========================================
+
+  {
+    id: "weed-control-robot",
+
+    title: "Weed Control Robot Using Computer Vision",
+
+    subtitle: "Intelligent Agricultural Robotics and Precision Spraying",
+
+    category: "Computer Vision",
+
+    type: "Academic",
+
+    description:
+      "Developed an autonomous weed control robot that combines computer vision, embedded systems, and robotic automation to identify weeds and perform targeted herbicide spraying. The system uses R-CNN-based segmentation to distinguish weeds from crops, enabling precision agriculture while minimizing unnecessary herbicide application.",
+
+    technologies: [
+      "Python",
+      "OpenCV",
+      "R-CNN",
+      "Computer Vision",
+      "Image Segmentation",
+      "Raspberry Pi",
+      "Pi Camera",
+      "GPIO Zero",
+      "Embedded Systems",
+      "Robot Navigation",
+      "Motor Control",
+      "Precision Agriculture",
+    ],
+
+    highlights: [
+      "Integrated a Pi Camera with Raspberry Pi for real-time field image acquisition.",
+
+      "Implemented computer vision processing using OpenCV to identify weeds in agricultural environments.",
+
+      "Utilized an R-CNN model trained on weed segmentation data to distinguish weeds from crops.",
+
+      "Implemented autonomous robot movement toward detected weed locations using the GPIO Zero library.",
+
+      "Developed an automated spraying mechanism that activates the sprayer motor for four seconds upon reaching a detected weed.",
+
+      "Integrated perception, navigation, and actuator control into an end-to-end agricultural robotics system.",
+    ],
+
+    challenges: [
+      "Distinguishing weeds from crops using image segmentation.",
+
+      "Integrating computer vision processing with embedded robotic hardware.",
+
+      "Coordinating weed detection, robot movement, and targeted spraying.",
+
+      "Minimizing unintended herbicide application to surrounding crops.",
+    ],
+
+    outcomes: [
+      "Demonstrated automated weed detection and targeted herbicide spraying.",
+
+      "Developed an integrated computer vision and embedded robotics pipeline.",
+
+      "Demonstrated an alternative to indiscriminate herbicide spraying.",
+
+      "Established a prototype supporting precision agriculture and sustainable weed management.",
+    ],
+
+    image: "/images/projects/weed-control-robot/21.jpg",
+    gallery: [
+      "/images/projects/weed-control-robot/22.jpg",
+      "/images/projects/weed-control-robot/23.jpg",
+    ],
+
+    featured: true,
+  },
+
+  // ==========================================
+  // 15. WHEELCHAIR-MOUNTED ROBOTIC ARM FOR QUADRIPLEGIC ASSISTANCE
+  // ==========================================
+  {
+    id: "wheelchair-assistive-robot",
+    title: "Wheelchair-Mounted Robotic Arm for Quadriplegic Assistance",
+    subtitle: "Assistive Robotics, Kinematics and Human-Robot Interaction",
+    category: "Robotic Manipulation",
+    type: "Academic",
+    description: "Designed and simulated a wheelchair-mounted Kinova Jaco robotic arm to support object retrieval for individuals with quadriplegia. The system combines forward and inverse kinematics, vision-based object localization, voice-command interaction and collision-aware motion planning.",
+    technologies: [
+      "MATLAB",
+      "V-REP",
+      "Kinova Jaco",
+      "Forward Kinematics",
+      "Inverse Kinematics",
+      "Computer Vision",
+      "Voice Commands",
+      "Motion Planning",
+      "Collision Avoidance",
+      "Assistive Robotics"
+    ],
+    highlights: [
+      "Modeled end-effector position and orientation from joint angles using forward kinematics.",
+      "Derived inverse kinematics solutions for target positions and orientations, considering multiple joint configurations.",
+      "Validated kinematic calculations using MATLAB and V-REP simulation.",
+      "Integrated a vision and microphone-based interaction workflow for object selection and localization relative to the arm base.",
+      "Developed collision-aware motion planning for object retrieval and return to a predefined configuration.",
+      "Designed a compact home configuration for periods when the manipulator is not in use."
+    ],
+    challenges: [
+      "Selecting feasible inverse kinematics configurations.",
+      "Expressing detected object poses relative to the manipulator base frame.",
+      "Avoiding obstacles and self-collisions in the simulated workspace.",
+      "Coordinating voice commands, perception and manipulation for assistive use."
+    ],
+    outcomes: [
+      "Developed and validated a simulated kinematic model of the wheelchair-mounted manipulator.",
+      "Designed an integrated object selection and retrieval workflow.",
+      "Demonstrated an assistive robotics concept focused on user independence and usability."
+    ],
+    image: "/images/projects/wheelchair-assistive-robot/25.gif",
+    gallery: [
+      "/images/projects/wheelchair-assistive-robot/26.gif",
+    ],
+    featured: true
+  },
+
+  // ==========================================
+  // 16. REAL-TIME ROAD LANE DETECTION
+  // ==========================================
+  {
+    id: "real-time-lane-detection",
+    title: "Real-Time Road Lane Detection",
+    subtitle: "OpenCV-Based Road Perception for Autonomous Driving",
+    category: "Computer Vision",
+    type: "Academic",
+    description: "Developed a video-based road lane detection pipeline using OpenCV to identify and visualize lane boundaries through image preprocessing, edge detection, region-of-interest selection and lane fitting.",
+    technologies: [
+      "OpenCV",
+      "Computer Vision",
+      "Video Processing",
+      "Grayscale Conversion",
+      "Gaussian Blur",
+      "Canny Edge Detection",
+      "ROI Selection",
+      "Contour Analysis",
+      "Hough Transform",
+      "Lane Fitting"
+    ],
+    highlights: [
+      "Decoded video footage into individual frames for sequential image processing.",
+      "Converted frames to grayscale and applied Gaussian blur to reduce image noise.",
+      "Implemented Canny edge detection to highlight lane markings and road boundaries.",
+      "Applied region-of-interest selection and contour analysis to isolate relevant road features.",
+      "Calculated lane boundary coordinates and applied line or curve fitting techniques.",
+      "Overlaid detected lane boundaries on video frames for real-time visualization."
+    ],
+    challenges: [
+      "Suppressing image noise while preserving lane edges.",
+      "Isolating relevant road features from unrelated image edges.",
+      "Maintaining consistent lane visualization across sequential video frames."
+    ],
+    outcomes: [
+      "Developed an end-to-end OpenCV lane detection pipeline.",
+      "Demonstrated lane boundary detection and visualization on video footage.",
+      "Established a road perception prototype relevant to autonomous driving and driver assistance research."
+    ],
+    image: "/images/projects/real-time-lane-detection/28.png",
+    gallery: [
+      "/images/projects/real-time-lane-detection/29.png",
+      "/images/projects/real-time-lane-detection/30.png",
+    ],
+    featured: true
   },
 ];
 
