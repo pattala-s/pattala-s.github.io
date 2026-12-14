@@ -56,7 +56,7 @@ export const education: Education[] = [
       "Hardware-in-the-Loop Simulation",
     ],
 
-    logo: "",
+    logo: "/images/education/NEU.png",
 
     website: "https://www.northeastern.edu/",
   },
@@ -98,7 +98,7 @@ export const education: Education[] = [
       "Engineering Design",
     ],
 
-    logo: "",
+    logo: "/images/education/CVR.jpg",
 
     website: "https://cvr.ac.in/",
   },
