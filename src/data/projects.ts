@@ -112,6 +112,8 @@ export const projects: Project[] = [
       "/images/projects/liquibot/10.png",
       "/images/projects/liquibot/11.png",
     ],
+    github: "https://github.com/pattala-s/Autonomous-Bartendar-Robotic-Arm-on-Chassise",
+
     featured: true,
   },
 
@@ -180,6 +182,8 @@ export const projects: Project[] = [
       "/images/projects/disaster-response-robot/3.png",
       "/images/projects/disaster-response-robot/4.png",
     ],
+    github: "https://github.com/pattala-s/Autonomous-Disaster-Response",
+
     featured: true,
   },
 
@@ -237,6 +241,8 @@ export const projects: Project[] = [
 
     image: "/images/projects/three-link-biped/12.png",
     gallery: [],
+    github: "https://github.com/pattala-s/Three-linked",
+
     featured: false,
   },
 
@@ -476,6 +482,8 @@ export const projects: Project[] = [
 
     image: "",
     gallery: [],
+    github: "https://github.com/pattala-s/Robotic_Arm_SO101",
+
     featured: true,
   },
 
@@ -543,6 +551,8 @@ export const projects: Project[] = [
       "/images/projects/ekf-sensor-fusion/16.jpg",
       "/images/projects/ekf-sensor-fusion/17.png",
     ],
+    github: "https://github.com/pattala-s/EECE5554",
+
     featured: true,
   },
 
@@ -1036,6 +1046,8 @@ export const projects: Project[] = [
       "/images/projects/real-time-lane-detection/29.png",
       "/images/projects/real-time-lane-detection/30.png",
     ],
+    github: "https://github.com/pattala-s/Real-time-road-lane-detection",
+
     featured: true
   },
 ];
