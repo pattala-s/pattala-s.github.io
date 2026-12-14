@@ -14,6 +14,7 @@ import Footer from "../components/Footer.astro";
 import ScrollInterface from "../components/ScrollInterface.astro";
 import SectionTransition from "../components/SectionTransition.astro";
 import SystemBoot from "../components/SystemBoot.astro";
+import Playground from "../components/Playground.astro"; 
 ---
 
 <Layout
@@ -61,6 +62,14 @@ import SystemBoot from "../components/SystemBoot.astro";
   />
 
   <TechStack />
+  
+  <SectionTransition
+  module="LAB"
+  label="Engineering Playground"
+  color="#7dcfff"
+/>
+
+<Playground />
 
   <SectionTransition
     module="05"

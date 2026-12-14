@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EngineeringPlayground from '../components/EngineeringPlayground';
+---
+<Layout title="Engineering Playground">
+<main style="max-width:1100px;margin:auto;padding:70px 24px">
+<a href="/">← Back to portfolio</a>
+<p style="color:#7dcfff;margin-top:30px">ENGINEERING LAB / INTERACTIVE SIMULATIONS</p>
+<h1 style="font-size:clamp(32px,5vw,60px);margin:20px 0">Engineering Playground.</h1>
+<p style="margin-bottom:24px">Explore robotics algorithms through interactive, browser-based simulations.</p>
+<EngineeringPlayground client:only="react" />
+<p style="margin-top:24px"><a href="/robot-lab">Explore the 3D manipulator lab →</a></p>
+</main>
+</Layout>
