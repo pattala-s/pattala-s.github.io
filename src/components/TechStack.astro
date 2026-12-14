@@ -21,7 +21,7 @@ const short = ['CODE','ROS2','SIM','AI','VISION','NAV','CTRL','HW','COMMS','SW',
     <div class="toolbar"><label for="skill-search">SEARCH TECHNOLOGIES</label><input id="skill-search" type="search" placeholder="Search C++, ROS2, LiDAR…"/><button type="button" data-clear>Reset</button></div>
     <p class="count" data-skill-count aria-live="polite">{allSkills.length} unique technologies · {skillGroups.length} modules</p>
     <div class="modules" aria-label="Technical modules">
-      {skillGroups.map((g)=><button type="button" class:list={['module',{active:i===0}]} data-module={g.id} aria-pressed={i===0?'true':'false'} style={`--module-color:${g.color}`}><span class="module-code">{short[i] || 'TECH'} / {String(i+1).padStart(2,'0')}</span><strong>{g.title}</strong><span class="module-count">{g.skills.length} technologies</span></button>)}
+      {skillGroups.map((g,i)=><button type="button" class:list={['module',{active:i===0}]} data-module={g.id} aria-pressed={i===0?'true':'false'} style={`--module-color:${g.color}`}><span class="module-code">{short[i] || 'TECH'} / {String(i+1).padStart(2,'0')}</span><strong>{g.title}</strong><span class="module-count">{g.skills.length} technologies</span></button>)}
     </div>
     <div class="panels">
       {skillGroups.map((g)=><article class="panel" data-panel={g.id} style={`--module-color:${g.color}`}><h3>{g.title}</h3><p>{g.description}</p><div class="tags">{g.skills.map(s=><span data-skill>{s}</span>)}</div></article>)}
